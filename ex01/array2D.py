@@ -4,8 +4,8 @@ import numpy as np
 def slice_me(family: list, start: int, end: int) -> list:
     """Slice a 2D list between the given start and end indices."""
     if (
-        not family
-        or not isinstance(family, list)
+        not isinstance(family, list)
+        or not family
         or not all(isinstance(row, list) for row in family)
     ):
         raise TypeError("family must be a 2D list")
