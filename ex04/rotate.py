@@ -1,10 +1,10 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from load_image import ft_load
 
 
-def transpose(pixels: np.ndarray) -> None:
-    """Transpose a piece of the animal.jpeg to rotate it."""
+def display_transposed_crop(pixels: np.ndarray) -> None:
+    """Display a grayscale crop with its rows and columns transposed."""
     gray = np.mean(pixels, axis=2).astype(np.uint8)
     cropped = gray[200:600, 400:800]
     transposed = np.zeros((400, 400), dtype=np.uint8)
@@ -21,8 +21,8 @@ def transpose(pixels: np.ndarray) -> None:
     plt.show()
 
 
-def main():
-    """The main."""
+def main() -> None:
+    """Load the example image and display its transposed crop."""
     try:
         pixels = ft_load("animal.jpeg")
         print(pixels)
@@ -31,7 +31,7 @@ def main():
         return
 
     try:
-        transpose(pixels)
+        display_transposed_crop(pixels)
     except (ValueError, IndexError) as error:
         print(f"Error processing image: {error}")
 

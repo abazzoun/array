@@ -1,5 +1,5 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from load_image import ft_load
 
 
@@ -52,7 +52,7 @@ def ft_grey(array: np.ndarray) -> np.ndarray:
     return result
 
 
-def main():
+def main() -> None:
     """Load and display the image with each color filter."""
     try:
         array = ft_load("landscape.jpg")

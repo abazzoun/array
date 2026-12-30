@@ -45,7 +45,8 @@ def apply_limit(bmi: list[int | float], limit: int) -> list[bool]:
     return (np.array(bmi) > limit).tolist()
 
 
-if __name__ == "__main__":
+def test() -> None:
+    """Test."""
     print(give_bmi([1.75, 1.80], [68, 81]))
     print(apply_limit([22.2, 25.0], 24))
 
@@ -58,3 +59,7 @@ if __name__ == "__main__":
             call()
         except (TypeError, ValueError) as error:
             print(type(error).__name__, error)
+
+
+if __name__ == "__main__":
+    test()

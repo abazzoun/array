@@ -21,8 +21,13 @@ def ft_load(path: str) -> np.ndarray:
         raise ValueError(f"Cannot load image: {error}")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Load and print the example image, reporting expected loading errors."""
     try:
         print(ft_load("landscape.jpg"))
     except (FileNotFoundError, PermissionError, ValueError) as error:
         print(error)
+
+
+if __name__ == "__main__":
+    main()

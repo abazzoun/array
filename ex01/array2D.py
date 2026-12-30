@@ -9,8 +9,8 @@ def slice_me(family: list, start: int, end: int) -> list:
         or not all(isinstance(row, list) for row in family)
     ):
         raise TypeError("family must be a 2D list")
-    if not isinstance(start, int) and not isinstance(end, int):
-        raise TypeError("start and end must be int")
+    if not isinstance(start, int) or not isinstance(end, int):
+        raise TypeError("start and end must be integers")
     if not all(len(row) == len(family[0]) for row in family):
         raise ValueError("All rows must have the same length in family")
 
@@ -22,7 +22,8 @@ def slice_me(family: list, start: int, end: int) -> list:
     return new_arr.tolist()
 
 
-if __name__ == "__main__":
+def demonstrate_2d_slicing() -> None:
+    """Print valid 2D slices and examples of invalid input handling."""
     family = [[1.80, 78.4],
               [2.15, 102.7],
               [2.10, 98.5],
@@ -39,3 +40,7 @@ if __name__ == "__main__":
             call()
         except (TypeError, ValueError) as error:
             print(type(error).__name__, error)
+
+
+if __name__ == "__main__":
+    demonstrate_2d_slicing()
